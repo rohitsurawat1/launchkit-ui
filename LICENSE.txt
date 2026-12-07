@@ -1,0 +1,14 @@
+LAUNCHKIT UI COMMERCIAL LICENSE TEMPLATE
+
+1. Personal & Single-Project Use (Starter / Pro Tier)
+   You may modify and deploy the included templates for unlimited personal
+   projects or your own startup/product websites.
+
+2. Client & Agency Use (Agency Tier)
+   If purchased under the Agency tier, you may customize and deploy these
+   templates for unlimited client websites and charge clients for your
+   development/customization services.
+
+3. Restrictions
+   You may NOT redistribute, resell, or publish the unmodified source files
+   as a competing template pack, UI kit, or free starter repository.
