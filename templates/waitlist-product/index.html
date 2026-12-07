@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix Pro — Digital Creator &amp; Product Launch Page</title>
+  <meta name="description" content="High-converting single-page storefront & waitlist template for digital products and micro-SaaS." />
+  <style>
+    :root {
+      --bg: #0c111d;
+      --card: #131b2e;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.16), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .pill {
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .hero { text-align: center; padding: 56px 0 48px; }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 18px auto;
+      max-width: 780px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .waitlist-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 500px;
+      margin: 0 auto 14px;
+    }
+    .waitlist-form input {
+      flex: 1;
+      min-width: 230px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+    .btn-amber {
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--accent);
+      color: #111827;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .btn-amber:hover { background: var(--accent-hover); }
+    .form-msg { min-height: 22px; font-size: 0.88rem; color: var(--success); }
+
+    .social-proof {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .bundle-box {
+      margin: 44px 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .checklist { list-style: none; display: grid; gap: 12px; margin-top: 18px; }
+    .checklist li { color: #cbd5e1; font-size: 0.96rem; }
+    .checklist li::before { content: "★ "; color: var(--accent); }
+
+    .offer-card {
+      background: rgba(12, 17, 29, 0.75);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 1rem; }
+    .now-price { font-size: 2.8rem; font-weight: 800; margin: 4px 0 8px; }
+    .offer-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .offer-card a { display: block; width: 100%; }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 40px 0 64px;
+    }
+    .quote {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .quote p { color: #e2e8f0; font-size: 0.96rem; margin-bottom: 12px; }
+    .quote footer { color: var(--muted); font-size: 0.85rem; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 760px) {
+      .bundle-box, .testimonials { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Kinetix<span>.kit</span></div>
+      <span class="pill">Early-Bird Launch: 40% Off</span>
+    </header>
+
+    <section class="hero">
+      <span class="pill">For Creators, Indie Hackers &amp; Gumroad Sellers</span>
+      <h1>Turn your weekend side project into a digital storefront that converts.</h1>
+      <p>A focused, single-page product launch template engineered to capture waitlist emails or drive instant Gumroad checkouts.</p>
+
+      <form class="waitlist-form" id="waitlistForm">
+        <input type="email" required placeholder="Enter your best email..." aria-label="Email address" />
+        <button type="submit" class="btn-amber">Join Waitlist</button>
+      </form>
+      <div class="form-msg" id="waitlistMsg"></div>
+      <div class="social-proof">Join 1,240+ makers getting early access + launch discount.</div>
+    </section>
+
+    <section class="bundle-box" id="offer">
+      <div>
+        <h2 style="font-size: 1.65rem; letter-spacing: -0.02em;">What’s inside the Launch Package</h2>
+        <p style="color: var(--muted); margin-top: 8px;">Replace the copy, link your Gumroad or Lemon Squeezy checkout URL, and publish for free in 10 minutes.</p>
+        <ul class="checklist">
+          <li>Zero-dependency HTML5 + CSS3 + vanilla JS</li>
+          <li>Instant theme variables in one <code>:root</code> block</li>
+          <li>Waitlist form hook ready for Formspree / ConvertKit / Tally</li>
+          <li>Mobile-first layout with 100/100 Lighthouse structure</li>
+        </ul>
+      </div>
+      <div class="offer-card">
+        <div class="old-price">$49</div>
+        <div class="now-price">$29</div>
+        <p>One-time payment. Lifetime updates &amp; commercial license.</p>
+        <a href="https://rohitwebstudio.gumroad.com/l/launchkit-ui" target="_blank" rel="noopener" class="btn-amber">Buy on Gumroad →</a>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <blockquote class="quote">
+        <p>“Swapped our messy Notion doc for this launch page and doubled our Gumroad conversion rate in the first week.”</p>
+        <footer>— Maya Lin, Indie Maker</footer>
+      </blockquote>
+      <blockquote class="quote">
+        <p>“Cleanest HTML template I’ve bought—zero build tools required and deployed to Cloudflare Pages in two minutes.”</p>
+        <footer>— Devon Brooks, Frontend Consultant</footer>
+      </blockquote>
+    </section>
+
+    <footer class="site-footer">
+      © 2026 Kinetix Launch Kit · Replace Gumroad &amp; form links before publishing
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('waitlistForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('waitlistMsg').textContent = 'You are on the list! (Connect Formspree/Tally/ConvertKit action URL for live capture.)';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
