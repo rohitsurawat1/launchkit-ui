@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaunchKit UI — Sellable HTML Landing Page Bundle</title>
+  <meta name="description" content="Three zero-dependency HTML/CSS/JS website templates built to sell on Gumroad and attract freelance web clients." />
+  <style>
+    :root {
+      --bg: #07090f;
+      --panel: #101420;
+      --card: #151b2b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --max-w: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.14), transparent 40%),
+                  radial-gradient(circle at 85% 5%, rgba(129, 140, 248, 0.14), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 9, 15, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #060913;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); }
+
+    .hero { text-align: center; padding: 76px 0 54px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 840px;
+      margin: 0 auto 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Interactive Preview Bar */
+    section { padding: 68px 0; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -0.03em; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    .preview-shell {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #0c101b;
+    }
+    .tab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 540px;
+      border: 0;
+      background: #fff;
+      display: block;
+    }
+
+    /* Template Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 18px; }
+    .meta { font-size: 0.8rem; color: var(--green); font-weight: 600; margin-bottom: 10px; }
+
+    /* Pricing / Gumroad Tiers */
+    .price-val { font-size: 2.3rem; font-weight: 800; margin: 10px 0 6px; }
+    .price-list { list-style: none; display: grid; gap: 9px; color: var(--muted); font-size: 0.92rem; margin: 16px 0 24px; }
+    .price-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+    .card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.1), var(--card) 45%);
+    }
+
+    /* Client Funnel Banner */
+    .hire-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 44px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .hire-box h2 { font-size: 1.7rem; margin-bottom: 8px; }
+    .hire-box p { color: var(--muted); max-width: 620px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .preview-frame { height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">LaunchKit<span>.ui</span></a>
+      <nav class="nav-links">
+        <a href="#preview">Live Previews</a>
+        <a href="#included">What's Included</a>
+        <a href="#pricing">Gumroad Tiers</a>
+        <a href="#hire">Custom Work</a>
+      </nav>
+      <a href="#pricing" class="btn btn-primary">Get the Kit</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Zero-Dependency HTML5 · CSS3 · Vanilla JS</span>
+      <h1>High-converting landing page templates you can customize in minutes.</h1>
+      <p>Three complete, responsive website templates built for SaaS startups, independent studios, and Gumroad digital product launches—no React or build tools required.</p>
+      <div class="hero-cta">
+        <a href="#preview" class="btn btn-primary">Inspect Live Demos</a>
+        <a href="#pricing" class="btn btn-ghost">Compare Packages</a>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="section-head">
+        <h2>Interactive Live Preview</h2>
+        <p>Switch between all three included templates right in the browser or open each demo in a full tab.</p>
+      </div>
+      <div class="preview-shell">
+        <div class="preview-toolbar">
+          <div class="tab-group" role="tablist">
+            <button class="tab-btn active" data-src="templates/saas-startup/index.html">1. PulseFlow (AI SaaS)</button>
+            <button class="tab-btn" data-src="templates/agency-portfolio/index.html">2. Studio North (Agency / Freelancer)</button>
+            <button class="tab-btn" data-src="templates/waitlist-product/index.html">3. Kinetix (Product Launch)</button>
+          </div>
+          <a id="openFullBtn" href="templates/saas-startup/index.html" target="_blank" rel="noopener" class="btn btn-ghost">Open Full Tab ↗</a>
+        </div>
+        <iframe id="previewFrame" class="preview-frame" src="templates/saas-startup/index.html" title="Template Live Preview"></iframe>
+      </div>
+    </section>
+
+    <section id="included">
+      <div class="section-head">
+        <h2>Three Templates, Multiple Revenue Angles</h2>
+        <p>Use them to launch your own products, resell to buyers, or deliver fast client projects.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="meta">DARK SAAS THEME</div>
+            <h3>PulseFlow — AI &amp; SaaS Startup</h3>
+            <p>Hero dashboard mockup, bento feature grid, interactive monthly/yearly pricing toggle, and FAQ accordion.</p>
+          </div>
+          <a href="templates/saas-startup/index.html" target="_blank" class="btn btn-ghost">Open Demo →</a>
+        </div>
+        <div class="card">
+          <div>
+            <div class="meta">CLIENT LEAD MAGNET</div>
+            <h3>Studio North — Agency &amp; Portfolio</h3>
+            <p>Editorial light theme with availability badge, case study cards, productized service tiers, and lead capture form.</p>
+          </div>
+          <a href="templates/agency-portfolio/index.html" target="_blank" class="btn btn-ghost">Open Demo →</a>
+        </div>
+        <div class="card">
+          <div>
+            <div class="meta">CONVERSION FUNNEL</div>
+            <h3>Kinetix — Waitlist &amp; Storefront</h3>
+            <p>Single-page launch layout built for email capture, early-bird bundle pricing, and direct Gumroad checkouts.</p>
+          </div>
+          <a href="templates/waitlist-product/index.html" target="_blank" class="btn btn-ghost">Open Demo →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <h2>Simple Gumroad Pricing</h2>
+        <p>Start with the free starter template to test the code, or grab the full commercial bundle.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Free Starter</h3>
+            <div class="price-val">$0</div>
+            <p>Try the code quality before upgrading.</p>
+            <ul class="price-list">
+              <li>Kinetix Waitlist Template</li>
+              <li>Personal project license</li>
+              <li>Quick-start README</li>
+            </ul>
+          </div>
+          <a href="templates/waitlist-product/index.html" target="_blank" class="btn btn-ghost">Download Free</a>
+        </div>
+        <div class="card featured">
+          <div>
+            <h3>Pro Bundle</h3>
+            <div class="price-val">$29</div>
+            <p>Everything needed for unlimited personal &amp; startup sites.</p>
+            <ul class="price-list">
+              <li>All 3 Complete Templates</li>
+              <li>Commercial project license</li>
+              <li>Color &amp; typography token guide</li>
+              <li>Free lifetime updates</li>
+            </ul>
+          </div>
+          <a href="https://rohitwebstudio.gumroad.com/l/launchkit-ui" target="_blank" rel="noopener" class="btn btn-primary">Buy Pro Bundle</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Agency / Client Pack</h3>
+            <div class="price-val">$79</div>
+            <p>Built for freelancers shipping client websites.</p>
+            <ul class="price-list">
+              <li>All 3 Templates + Client License</li>
+              <li>Use across unlimited client sites</li>
+              <li>Priority email customization tips</li>
+            </ul>
+          </div>
+          <a href="https://rohitwebstudio.gumroad.com/l/launchkit-ui" target="_blank" rel="noopener" class="btn btn-ghost">Get Agency Pack</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hire">
+      <div class="hire-box">
+        <div>
+          <h2>Need a custom website or template customization?</h2>
+          <p>Want me to adapt one of these templates to your brand, write your launch copy, and deploy it live in 48 hours? Reach out directly for a flat-rate sprint.</p>
+        </div>
+        <a href="mailto:hello@example.com?subject=Custom%20Landing%20Page%20Inquiry" class="btn btn-primary">Book a Custom Build →</a>
+      </div>
+    </section>
+
+    <footer>
+      LaunchKit UI · Hosted free on GitHub Pages / Cloudflare Pages · Update Gumroad &amp; email links before publishing
+    </footer>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const frame = document.getElementById('previewFrame');
+    const openFullBtn = document.getElementById('openFullBtn');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.src;
+        frame.src = target;
+        openFullBtn.href = target;
+      });
+    });
+  </script>
+</body>
+</html>
